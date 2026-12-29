@@ -1,0 +1,20 @@
+POPULAR ANSWER
+
+TO PLAY
+Unzip the folder, then double-click "Popular Answer.html".
+It opens in your web browser and works with no internet.
+
+TO GET THE ICON ON YOUR DESKTOP
+With Python installed: run "Make Desktop Icon.py" once.
+
+Without Python, on Windows:
+ 1. Right-click "Popular Answer.html" and choose to create a desktop shortcut.
+ 2. Right-click the new shortcut, then Properties, Change Icon, Browse.
+ 3. Pick icons\popular-answer.ico from this folder.
+
+GOOD TO KNOW
+Built-in point values are made up for fun, not from a real survey.
+Questions you add are saved in your browser. Use Export to back them up.
+Press F11 for full screen.
+The lettering is the Overpass font, used under the SIL Open Font License.
+See Overpass-LICENSE.txt.

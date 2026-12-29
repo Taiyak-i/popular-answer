@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Popular Answer</title>
+<link rel="icon" type="image/png" href="%%ICON%%">
+<link rel="apple-touch-icon" href="%%ICON%%">
+<style>%%FONT%%
+%%CSS%%</style>
+</head>
+<body>
+<canvas id="city" aria-hidden="true"></canvas>
+<div class="topbar">
+<button class="btn small" id="quit" hidden>Quit</button>
+<button class="btn small" id="helpBtn">How to play</button>
+<button class="btn small" id="music">Music: on</button>
+<button class="btn small" id="mute">Sound: on</button>
+</div>
+
+<main id="menu" class="screen">
+<div class="logo"><img src="%%ICON%%" alt=""><div class="sign"><h1>Popular Answer</h1></div></div>
+<p class="tag">Guess what most people said, and light up the city.</p>
+<div class="menuBtns"><button class="btn main big" id="toSetup">Play</button><button class="btn big" id="toEdit">My questions</button></div>
+</main>
+
+<main id="setup" class="screen" hidden>
+<form class="card" id="setupForm" autocomplete="off">
+<h2>Set up your game</h2>
+<fieldset><legend>Who's playing?</legend><div class="opts">
+<label><input type="radio" name="mode" value="alone" checked><span>Single player</span></label>
+<label><input type="radio" name="mode" value="solo"><span>Me vs. the computer</span></label>
+<label><input type="radio" name="mode" value="type"><span>Two teams, typing</span></label>
+<label><input type="radio" name="mode" value="host"><span>Two teams with a host</span></label></div>
+<p class="hint" id="modeHint"></p></fieldset>
+<div class="two">
+<fieldset><label class="lab" for="n0" id="n0l">Your team</label><input type="text" id="n0" maxlength="16" value="Uptown"></fieldset>
+<fieldset id="n1box"><label class="lab" for="n1">Other team</label><input type="text" id="n1" maxlength="16" value="Downtown"></fieldset></div>
+<div class="two">
+<fieldset><legend>Rounds</legend><div class="opts">
+<label><input type="radio" name="rounds" value="3" checked><span>3</span></label>
+<label><input type="radio" name="rounds" value="4"><span>4</span></label>
+<label><input type="radio" name="rounds" value="5"><span>5</span></label>
+<label><input type="radio" name="rounds" value="0"><span>Infinite</span></label></div>
+<p class="hint" id="roundHint" hidden>Play as long as you like. You can end the game after any round.</p></fieldset>
+<fieldset><legend>Time to answer</legend><div class="opts">
+<label><input type="radio" name="time" value="20"><span>20 sec</span></label>
+<label><input type="radio" name="time" value="40" checked><span>40 sec</span></label>
+<label><input type="radio" name="time" value="0"><span>No limit</span></label></div></fieldset></div>
+<div class="two">
+<fieldset><legend>Wrong answers</legend><div class="opts">
+<label><input type="radio" name="tries" value="3" checked><span>3 red lights</span></label>
+<label><input type="radio" name="tries" value="0"><span>Infinite tries</span></label></div></fieldset>
+<fieldset id="levelBox"><legend>Computer skill</legend><div class="opts">
+<label><input type="radio" name="level" value="0"><span>Easy</span></label>
+<label><input type="radio" name="level" value="1" checked><span>Medium</span></label>
+<label><input type="radio" name="level" value="2"><span>Hard</span></label></div></fieldset></div>
+<fieldset><legend>Questions</legend><div class="opts">
+<label><input type="radio" name="src" value="built" checked><span>Built-in</span></label>
+<label><input type="radio" name="src" value="both"><span>Built-in + mine</span></label>
+<label><input type="radio" name="src" value="mine"><span>Mine first</span></label></div>
+<p class="hint" id="srcHint"></p></fieldset>
+<div class="row end"><button type="button" class="btn" data-home>Back</button><button class="btn main big">Start game</button></div>
+</form>
+</main>
+
+<main id="edit" class="screen" hidden>
+<div class="card">
+<h2>My questions</h2>
+<p class="hint">Saved in this browser on this computer. Export a copy to back them up or share them.</p>
+<div class="list" id="qList"></div>
+<form id="qForm" autocomplete="off">
+<label class="lab" for="qText">Question</label>
+<input type="text" id="qText" maxlength="110" placeholder="Name something you'd see downtown.">
+<p class="lab" style="margin-top:14px">Answers and points <span class="hint">— 3 to 8. Use / for other wordings, like Cab / taxi.</span></p>
+<div id="qAns"></div>
+<p class="err" id="qErr" role="alert"></p>
+<div class="row end"><button type="button" class="btn" data-home>Back</button><div class="row">
+<button type="button" class="btn small" id="qImport">Import</button><button type="button" class="btn small" id="qExport">Export</button>
+<button class="btn main" id="qSave">Save question</button></div></div>
+</form>
+<input type="file" id="qFile" accept=".json" hidden>
+</div>
+</main>
+
+<main id="game" hidden>
+<section class="score">
+<div class="team t0"><div class="dot" aria-hidden="true"></div><div class="who"><div class="nm"></div><div class="st"></div></div><div class="pts">0</div></div>
+<div class="mid"><div class="bank"><b id="bank">0</b><small id="mult">to win</small></div><div class="lights" role="img" aria-label="No red lights"><i></i><i></i><i></i></div><div class="bank" id="tries" hidden><b>0</b><small>misses</small></div></div>
+<div class="team t1"><div class="dot" aria-hidden="true"></div><div class="who"><div class="nm"></div><div class="st"></div></div><div class="pts">0</div></div>
+</section>
+<section class="gantry"><div class="sign"><div id="question" aria-live="polite"></div></div></section>
+<section id="board" class="board"></section>
+<section id="rush" class="rush" hidden></section>
+<section id="dock" class="dock" aria-live="polite"></section>
+</main>
+
+<div id="flash" aria-hidden="true"></div>
+<div id="train" aria-hidden="true"><div class="carr"><p></p></div><div class="carr w"><p>.</p></div></div>
+
+<dialog id="help" class="card">
+<h2>How to play</h2>
+<ol>
+<li><b>Face-off.</b> The question goes up and both teams race to buzz in. The more popular answer wins the choice to play or pass.</li>
+<li><b>Open the shops.</b> The playing team guesses until every shutter is up. Each answer adds its points to the pot.</li>
+<li><b>Red lights.</b> A wrong answer or running out of time turns on a red light. Three and your turn is over.</li>
+<li><b>Steal.</b> The other team gets one guess. Get it right and they take the whole pot. Miss and the pot stays put.</li>
+<li><b>Big finish.</b> Later rounds are worth double or triple.</li>
+<li><b>Rush Hour.</b> The winning team runs five quick questions twice. Score 150 or more to light up the whole city.</li>
+</ol>
+<p class="hint"><b>Single player:</b> no face-offs or steals. Open as many shops as you can before three red lights, keep every point, and try to beat your best score.<br><b>Infinite rounds:</b> every third round is worth double. Choose End game after any round to finish.<br><b>Infinite tries:</b> wrong answers never end your turn. Keep guessing until the board is clear, or press Give up. With two teams, giving up lets the other team steal.</p>
+<p class="hint">Buzzers: <b>A</b> for the left team, <b>L</b> for the right team, or tap the buttons. Against the computer, press <b>Space</b>.<br>With a host: click a shutter or press its number to open it, and press <b>X</b> for a wrong answer.</p>
+<p class="hint">Built-in points are made up for fun. They don't come from a real survey.</p>
+<div class="row end" style="margin-top:18px"><span></span><button class="btn main" data-close>Got it</button></div>
+</dialog>
+<dialog id="quitDlg" class="card"><h2>Quit this game?</h2><p>You'll go straight back to the main menu.</p>
+<div class="row end" style="margin-top:20px"><button class="btn" data-close>Keep playing</button><button class="btn stop" id="quitYes">Quit game</button></div></dialog>
+
+<script>const RAW=%%BANK%%;
+%%JS%%</script>
+</body>
+</html>
